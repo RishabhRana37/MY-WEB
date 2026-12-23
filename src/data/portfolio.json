@@ -1,0 +1,209 @@
+{
+  "announcement": "Open to internships, Summer 2027 · Robotics, Edge-AI & Full-Stack Systems",
+  "profile": {
+    "name": "Rishabh Rana",
+    "brand": "RISHABH RANA",
+    "role": "Robotics, Edge-AI & Systems Builder",
+    "pitch": "Shipping autonomous rovers, applied-ML platforms, and production web products.",
+    "bio": "CS & Robotics builder turning hardware constraints and applied ML into shippable systems — from 6-wheel Mars rovers with Team VimaanX to real-time triage and climate-intelligence apps.",
+    "email": "rishabh.rana@example.com",
+    "github": "https://github.com/RishabhRana37",
+    "linkedin": "https://www.linkedin.com/in/rishabh-rana-37",
+    "resumeUrl": "/Rishabh_Rana_Resume.pdf"
+  },
+  "roles": [
+    {
+      "org": "Team VimaanX",
+      "title": "Autonomy & Systems Lead",
+      "period": "2025 – Present",
+      "detail": "Leading ROS2 navigation, stereo-depth perception, and UAV/rover integration for URC 2027."
+    },
+    {
+      "org": "IEEE RAS MUJ",
+      "title": "Robotics & Automation Member",
+      "period": "2024 – Present",
+      "detail": "Building embedded PID robots, sensor-fusion workshops, and autonomous hardware demos."
+    },
+    {
+      "org": "AIC-MUJ",
+      "title": "Student Innovator",
+      "period": "2024 – Present",
+      "detail": "Prototyping applied-AI & hardware ventures from concept to live demo."
+    },
+    {
+      "org": "GDG MUJ",
+      "title": "Developer & Web/ML Contributor",
+      "period": "2024 – Present",
+      "detail": "Shipping full-stack React, TypeScript, and ML hackathon builds with campus devs."
+    }
+  ],
+  "projects": [
+    {
+      "id": "goldenhour",
+      "sku": "SKU-001 // AI + WEB",
+      "title": "GoldenHour",
+      "tagline": "Real-time emergency trauma triage & ambulance routing assistant.",
+      "category": "AI",
+      "collections": ["AI", "Web"],
+      "priceLabel": "SHIPPED // v1.0",
+      "accent": "#e11d48",
+      "coverGradient": "from-rose-950 via-slate-900 to-zinc-950",
+      "variants": ["PyTorch", "React", "FastAPI", "Triage ML"],
+      "problem": "Emergency responders lose critical minutes during the 'golden hour' matching trauma severity to hospital ICU capacity.",
+      "build": "Trained a rapid severity-scoring model paired with a real-time hospital-routing dashboard and live telemetry stream.",
+      "results": [
+        "Sub-200ms triage severity classification & hospital match",
+        "Interactive live-dispatch UI built under hackathon time constraints",
+        "End-to-end REST + WebSocket pipeline from intake to routing"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" },
+        { "label": "Live Demo", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": true
+    },
+    {
+      "id": "cardiotwin",
+      "sku": "SKU-002 // AI + HEALTH",
+      "title": "CardioTwin",
+      "tagline": "Digital twin for continuous cardiac risk scoring and ECG anomaly tracking.",
+      "category": "AI",
+      "collections": ["AI", "Web"],
+      "priceLabel": "SHIPPED // v1.2",
+      "accent": "#008060",
+      "coverGradient": "from-emerald-950 via-slate-900 to-zinc-950",
+      "variants": ["Time-Series ML", "ONNX", "TypeScript", "React"],
+      "problem": "Static checkups miss early arrhythmia patterns and patient-specific baseline drift.",
+      "build": "Built a personalized cardiac digital-twin interface running lightweight time-series inference with explainable risk indicators.",
+      "results": [
+        "Real-time waveform visualization with anomaly flagging",
+        "Exportable clinician summary & patient risk timeline",
+        "Lightweight ONNX inference optimized for browser/edge"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" },
+        { "label": "Case Study", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": true
+    },
+    {
+      "id": "clear-air-window",
+      "sku": "SKU-003 // WEB + AI",
+      "title": "Clear Air Window",
+      "tagline": "Hyperlocal AQI forecasting & smart ventilation window scheduler.",
+      "category": "Web",
+      "collections": ["Web", "AI"],
+      "priceLabel": "OPEN SOURCE",
+      "accent": "#0284c7",
+      "coverGradient": "from-sky-950 via-slate-900 to-zinc-950",
+      "variants": ["Next.js", "TypeScript", "AQI Forecast", "IoT Ready"],
+      "problem": "Urban households don't know which hours of the day have clean enough outdoor air to safely open windows.",
+      "build": "Combined multi-station air-quality feeds with short-horizon forecasting to highlight daily 'clear air windows'.",
+      "results": [
+        "Hourly PM2.5 / AQI window recommendations with clear visual cues",
+        "Responsive mobile-first storefront-grade UI",
+        "Extensible webhook/IoT trigger for automated smart vents"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": true
+    },
+    {
+      "id": "chakravyuh",
+      "sku": "SKU-004 // SIH SYSTEMS",
+      "title": "Chakravyuh",
+      "tagline": "Smart India Hackathon cyclone-intelligence, tracking & evacuation platform.",
+      "category": "AI",
+      "collections": ["AI", "Web"],
+      "priceLabel": "SIH // EDITION",
+      "accent": "#7c3aed",
+      "coverGradient": "from-violet-950 via-slate-900 to-zinc-950",
+      "variants": ["PyTorch", "GIS", "FastAPI", "WebSockets"],
+      "problem": "Disaster-response teams lack unified real-time tools combining cyclone track forecasts with district-level impact.",
+      "build": "Architected the trajectory/intensity inference pipeline, geospatial risk API, and live command dashboard.",
+      "results": [
+        "Real-time cyclone cone visualization & coastal risk scoring",
+        "Automated alert dispatch pipeline for high-risk sectors",
+        "Built & pitched for Smart India Hackathon (SIH)"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" },
+        { "label": "Platform", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": true
+    },
+    {
+      "id": "urc-2027-rover",
+      "sku": "SKU-005 // ROBOTICS HERO",
+      "title": "URC 2027 Autonomous Rover",
+      "tagline": "6-wheel rocker-bogie Mars rover built for desert autonomy with Team VimaanX.",
+      "category": "Robotics",
+      "collections": ["Robotics", "Hardware", "AI"],
+      "priceLabel": "FLAGSHIP // LAB",
+      "accent": "#d97706",
+      "coverGradient": "from-amber-950 via-stone-900 to-zinc-950",
+      "variants": ["ROS2", "Nav2", "Jetson Orin", "CAN Bus"],
+      "problem": "University Rover Challenge requires navigating GPS-denied rocky terrain, detecting markers, and operating a 6-DOF arm.",
+      "build": "Architected the ROS2 navigation stack, stereo-depth + IMU + GPS sensor fusion, and state-machine mission controller.",
+      "results": [
+        "Sub-meter autonomous waypoint accuracy across rough terrain",
+        "20 Hz onboard obstacle-avoidance pipeline on Jetson Orin",
+        "Integrated 6-DOF manipulator kinematics with live telemetry"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": true,
+      "lab": true
+    },
+    {
+      "id": "pid-line-follower",
+      "sku": "SKU-006 // HARDWARE",
+      "title": "PID Line Follower",
+      "tagline": "High-speed closed-loop PID robot with 8-channel IR array & custom chassis.",
+      "category": "Hardware",
+      "collections": ["Hardware", "Robotics"],
+      "priceLabel": "HARDWARE // v2",
+      "accent": "#059669",
+      "coverGradient": "from-teal-950 via-slate-900 to-zinc-950",
+      "variants": ["C++", "ESP32", "PID Control", "8-Ch IR"],
+      "problem": "Standard bang-bang followers oscillate and overshoot sharp 90-degree turns at competition speeds.",
+      "build": "Designed motor-driver wiring, calibrated the 8-channel IR array, and tuned a 1 kHz closed-loop PID controller.",
+      "results": [
+        "1 kHz sensor sampling & PID update loop with zero-overshoot cornering",
+        "Dynamic speed profiling on straights vs. hairpins",
+        "Low center-of-gravity custom hardware layout"
+      ],
+      "links": [
+        { "label": "Firmware Repo", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": false,
+      "lab": true
+    },
+    {
+      "id": "vimaanx-auv",
+      "sku": "SKU-007 // ROBOTICS",
+      "title": "VimaanX Autonomous UAV / AUV",
+      "tagline": "ROS2-driven autonomous vehicle stack with offboard control & onboard vision.",
+      "category": "Robotics",
+      "collections": ["Robotics", "Hardware"],
+      "priceLabel": "LAB // R&D",
+      "accent": "#0891b2",
+      "coverGradient": "from-cyan-950 via-slate-900 to-zinc-950",
+      "variants": ["ROS2", "PX4 / MAVROS", "OpenCV", "Gazebo SITL"],
+      "problem": "Autonomous aerial & underwater scouting demands stable offboard trajectory tracking and fail-safe telemetry.",
+      "build": "Built the ROS companion-computer bridge, automated waypoint missions, and < 40 ms telemetry downlinks.",
+      "results": [
+        "Validated autonomous takeoff, grid-survey, and precision landing",
+        "< 40 ms end-to-end MAVLink telemetry loop latency",
+        "Modular sensor bay for downward vision & rangefinder"
+      ],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/RishabhRana37" }
+      ],
+      "featured": false,
+      "lab": true
+    }
+  ]
+}
