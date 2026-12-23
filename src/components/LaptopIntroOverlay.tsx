@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import gsap from 'gsap';
 import * as THREE from 'three';
 import { LaptopModel } from '../scene/LaptopModel';
 
@@ -8,82 +9,60 @@ interface LaptopIntroOverlayProps {
   onComplete: () => void;
 }
 
-interface IntroSceneProps {
-  elapsedRef: React.MutableRefObject<number>;
-  pointer: { x: number; y: number };
-  isMobile: boolean;
-  onFinish: () => void;
+interface TimelineState {
+  spotIntensity: number;
+  baseY: number;
+  orbitAngle: number;
+  camY: number;
+  camZ: number;
+  lookY: number;
+  lookZ: number;
+  lidAngle: number;
+  screenOpacity: number;
 }
 
-const IntroScene: React.FC<IntroSceneProps> = ({
-  elapsedRef,
-  pointer,
-  isMobile,
-  onFinish,
-}) => {
+const IntroScene: React.FC<{
+  stateRef: React.MutableRefObject<TimelineState>;
+  pointer: { x: number; y: number };
+  isMobile: boolean;
+}> = ({ stateRef, pointer, isMobile }) => {
   const { camera } = useThree();
   const spotRef = useRef<THREE.SpotLight>(null);
-  const [lidAngle, setLidAngle] = useState(0);
-  const [screenOpacity, setScreenOpacity] = useState(0);
-  const [baseY, setBaseY] = useState(-2.4);
-  const finishedRef = useRef(false);
+  const [renderVals, setRenderVals] = useState({
+    lidAngle: 0,
+    screenOpacity: 0,
+    baseY: -2.5,
+  });
 
-  useFrame((_, delta) => {
-    elapsedRef.current += delta;
-    const t = elapsedRef.current;
-
-    // 1. 0.0s: spotlight fades in
+  useFrame(() => {
+    const s = stateRef.current;
     if (spotRef.current) {
-      spotRef.current.intensity = THREE.MathUtils.clamp(t / 0.8, 0, 1) * 45;
+      spotRef.current.intensity = s.spotIntensity;
     }
 
-    // 2. 0.5s: closed laptop floats in from below
-    if (t >= 0.5) {
-      const floatProgress = THREE.MathUtils.clamp((t - 0.5) / 1.0, 0, 1);
-      const eased = 1 - Math.pow(1 - floatProgress, 3);
-      setBaseY(THREE.MathUtils.lerp(-2.4, -0.15, eased));
-    }
+    // Orbit camera from 90 deg around laptop -> front -> dolly in
+    const radius = s.camZ;
+    camera.position.set(
+      Math.sin(s.orbitAngle) * radius,
+      s.camY,
+      Math.cos(s.orbitAngle) * radius
+    );
+    camera.lookAt(0, s.lookY, s.lookZ);
 
-    // 3. 1.5s: camera orbits 90 degrees around the laptop
-    if (t < 1.5) {
-      camera.position.set(3.8, 1.35, 0.2);
-      camera.lookAt(0, 0.25, 0);
-    } else if (t < 2.8) {
-      const orbitP = THREE.MathUtils.clamp((t - 1.5) / 1.2, 0, 1);
-      const eased = 1 - Math.pow(1 - orbitP, 2);
-      const angle = THREE.MathUtils.lerp(Math.PI / 2, 0, eased);
-      const radius = 3.9;
-      camera.position.set(
-        Math.sin(angle) * radius,
-        THREE.MathUtils.lerp(1.35, 1.15, eased),
-        Math.cos(angle) * radius
-      );
-      camera.lookAt(0, 0.3, 0);
-    } else if (t < 5.0) {
-      camera.position.lerp(new THREE.Vector3(0, 1.15, 3.85), 1 - Math.exp(-delta * 4));
-      camera.lookAt(0, 0.38, 0);
-    } else {
-      // 6. 5.0s: camera dollies into the screen
-      const dollyP = THREE.MathUtils.clamp((t - 5.0) / 0.9, 0, 1);
-      camera.position.lerp(new THREE.Vector3(0, 0.65, 1.1), 1 - Math.exp(-delta * 5));
-      camera.lookAt(0, 0.55, -0.5);
-      if (dollyP >= 0.95 && !finishedRef.current) {
-        finishedRef.current = true;
-        onFinish();
+    setRenderVals((prev) => {
+      if (
+        Math.abs(prev.lidAngle - s.lidAngle) < 0.005 &&
+        Math.abs(prev.screenOpacity - s.screenOpacity) < 0.005 &&
+        Math.abs(prev.baseY - s.baseY) < 0.005
+      ) {
+        return prev;
       }
-    }
-
-    // 4. 2.5s: lid opens to ~110 degrees (1.92 rad)
-    if (t >= 2.5) {
-      const lidP = THREE.MathUtils.clamp((t - 2.5) / 1.2, 0, 1);
-      const eased = 1 - Math.pow(1 - lidP, 3);
-      setLidAngle(eased * 1.92);
-    }
-
-    // 5. 4.0s: screen content fades in
-    if (t >= 4.0) {
-      setScreenOpacity(THREE.MathUtils.clamp((t - 4.0) / 0.7, 0, 1));
-    }
+      return {
+        lidAngle: s.lidAngle,
+        screenOpacity: s.screenOpacity,
+        baseY: s.baseY,
+      };
+    });
   });
 
   return (
@@ -98,14 +77,18 @@ const IntroScene: React.FC<IntroSceneProps> = ({
         intensity={0}
         color="#f8fafc"
       />
-      <pointLight position={[0, 1.2, 1.8]} intensity={1.8 * screenOpacity} color="#34d399" />
+      <pointLight
+        position={[0, 1.2, 1.8]}
+        intensity={1.8 * renderVals.screenOpacity}
+        color="#34d399"
+      />
 
       <LaptopModel
-        lidAngle={lidAngle}
-        screenOpacity={screenOpacity}
+        lidAngle={renderVals.lidAngle}
+        screenOpacity={renderVals.screenOpacity}
         pointer={pointer}
-        baseY={baseY}
-        floatActive={elapsedRef.current > 1.5}
+        baseY={renderVals.baseY}
+        floatActive={renderVals.lidAngle > 0.1}
         isMobile={isMobile}
       />
     </>
@@ -116,9 +99,20 @@ export const LaptopIntroOverlay: React.FC<LaptopIntroOverlayProps> = ({
   isMobile,
   onComplete,
 }) => {
-  const elapsedRef = useRef(0);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [dissolving, setDissolving] = useState(false);
+
+  const stateRef = useRef<TimelineState>({
+    spotIntensity: 0,
+    baseY: -2.5,
+    orbitAngle: Math.PI / 2,
+    camY: 1.35,
+    camZ: 3.9,
+    lookY: 0.25,
+    lookZ: 0,
+    lidAngle: 0,
+    screenOpacity: 0,
+  });
 
   const handleFinish = () => {
     setDissolving(true);
@@ -126,13 +120,44 @@ export const LaptopIntroOverlay: React.FC<LaptopIntroOverlayProps> = ({
   };
 
   useEffect(() => {
+    const s = stateRef.current;
+    const tl = gsap.timeline({
+      onComplete: () => handleFinish(),
+    });
+
+    // 0.0s: soft spotlight fades in
+    tl.to(s, { spotIntensity: 48, duration: 0.8, ease: 'power2.out' }, 0);
+    // 0.5s: closed glossy laptop floats up from below
+    tl.to(s, { baseY: -0.15, duration: 1.1, ease: 'power3.out' }, 0.5);
+    // 1.5s: camera orbits 90 degrees around the laptop
+    tl.to(
+      s,
+      { orbitAngle: 0, camY: 1.15, lookY: 0.35, duration: 1.3, ease: 'power2.inOut' },
+      1.5
+    );
+    // 2.5s: lid opens to ~110 degrees (1.92 rad)
+    tl.to(s, { lidAngle: 1.92, duration: 1.3, ease: 'power3.out' }, 2.5);
+    // 4.0s: screen logo and hero line fade in
+    tl.to(s, { screenOpacity: 1, duration: 0.8, ease: 'power2.out' }, 4.0);
+    // 5.0s: camera dollies into the screen
+    tl.to(
+      s,
+      { camZ: 1.05, camY: 0.65, lookY: 0.55, lookZ: -0.5, duration: 1.0, ease: 'power2.in' },
+      5.0
+    );
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        tl.kill();
         handleFinish();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    return () => {
+      tl.kill();
+      window.removeEventListener('keydown', onKeyDown);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -152,24 +177,19 @@ export const LaptopIntroOverlay: React.FC<LaptopIntroOverlayProps> = ({
     >
       <Canvas
         dpr={isMobile ? [1, 1.5] : [1, 2]}
-        camera={{ fov: 42, near: 0.1, far: 40, position: [3.8, 1.35, 0.2] }}
+        camera={{ fov: 42, near: 0.1, far: 40, position: [3.9, 1.35, 0] }}
       >
-        <IntroScene
-          elapsedRef={elapsedRef}
-          pointer={pointer}
-          isMobile={isMobile}
-          onFinish={handleFinish}
-        />
+        <IntroScene stateRef={stateRef} pointer={pointer} isMobile={isMobile} />
       </Canvas>
 
       <div className="pointer-events-none fixed inset-x-0 bottom-6 flex items-center justify-between px-6">
-        <span className="font-mono text-xs text-zinc-500">
-          RISHABH RANA // INITIALIZING STOREFRONT
+        <span className="font-mono text-xs text-zinc-400">
+          RISHABH RANA // LOADING STOREFRONT
         </span>
         <button
           type="button"
           onClick={handleFinish}
-          className="pointer-events-auto rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-xs font-medium text-white backdrop-blur-md transition hover:border-[#008060] hover:bg-[#008060]"
+          className="pointer-events-auto rounded-full border border-white/25 bg-white/10 px-4 py-1.5 font-mono text-xs font-medium text-white backdrop-blur-md transition hover:border-[#008060] hover:bg-[#008060] focus:outline-none focus:ring-2 focus:ring-white"
         >
           Skip Intro (ESC) →
         </button>

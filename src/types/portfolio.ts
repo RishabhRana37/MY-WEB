@@ -1,4 +1,9 @@
-export type CollectionFilter = 'All' | 'AI' | 'Robotics' | 'Web' | 'Hardware';
+export type CollectionFilter =
+  | 'All'
+  | 'AI/ML'
+  | 'Robotics & Embedded'
+  | 'Web & Backend'
+  | 'Databases';
 
 export interface ProjectLink {
   label: string;
@@ -10,8 +15,8 @@ export interface StoreProject {
   sku: string;
   title: string;
   tagline: string;
-  category: 'AI' | 'Robotics' | 'Web' | 'Hardware';
-  collections: CollectionFilter[];
+  category: Exclude<CollectionFilter, 'All'>;
+  collections: Exclude<CollectionFilter, 'All'>[];
   priceLabel: string;
   accent: string;
   coverGradient: string;
@@ -31,13 +36,25 @@ export interface RoleEntry {
   detail: string;
 }
 
+export interface AchievementEntry {
+  title: string;
+  date: string;
+  detail: string;
+}
+
+export interface SkillGroup {
+  category: Exclude<CollectionFilter, 'All'>;
+  items: string[];
+}
+
 export interface PortfolioData {
   announcement: string;
   profile: {
     name: string;
     brand: string;
-    role: string;
-    pitch: string;
+    education: string;
+    headline: string;
+    subhead: string;
     bio: string;
     email: string;
     github: string;
@@ -45,5 +62,7 @@ export interface PortfolioData {
     resumeUrl: string;
   };
   roles: RoleEntry[];
+  achievements: AchievementEntry[];
+  skillGroups: SkillGroup[];
   projects: StoreProject[];
 }
